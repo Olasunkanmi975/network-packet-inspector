@@ -40,6 +40,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     parser.add_argument("-c", "--count", type=int, default=50, help="Maximum packets to capture in live mode (default: 50)")
     parser.add_argument("-f", "--filter", dest="bpf_filter", help="Optional BPF capture filter (e.g. 'tcp or udp')")
+    parser.add_argument("--protocol", choices=["TCP", "UDP", "ICMP"], help="Filter displayed & exported packets by L4 protocol")
     parser.add_argument("--timeout", type=int, default=15, help="Live capture timeout in seconds (default: 15)")
     parser.add_argument("--syn-threshold", type=int, default=5, help="Distinct SYN ports before alerting scan (default: 5)")
     parser.add_argument("--export-pcap", help="Export captured frames to a Wireshark-compatible .pcap file")
@@ -59,8 +60,10 @@ def main(argv: List[str] | None = None) -> int:
     print("=" * 88)
 
     def process_frame(ts: float, frame: bytes) -> None:
-        raw_frames.append((ts, frame))
         pkt = dissect_ipv4_packet(frame, timestamp=ts)
+        if args.protocol and pkt.protocol != args.protocol:
+            return
+        raw_frames.append((ts, frame))
         dissected.append(pkt)
         proto_counts[pkt.protocol] += 1
         print(format_packet_row(len(dissected), pkt))

@@ -60,6 +60,18 @@ class TestPacketInspector(unittest.TestCase):
         self.assertIn("SQL_INJECTION_SIGNATURE", rules)
         self.assertIn("CLEARTEXT_CREDENTIALS", rules)
 
+    def test_cli_protocol_filter_json_export(self):
+        import json
+        from packet_inspector.cli import main as cli_main
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out_json = Path(tmp) / "udp_only.json"
+            exit_code = cli_main(["--demo", "--protocol", "UDP", "--export-json", str(out_json)])
+            self.assertEqual(exit_code, 0)
+            report = json.loads(out_json.read_text(encoding="utf-8"))
+            self.assertEqual(report["summary"]["packets_inspected"], 1)
+            self.assertEqual(report["summary"]["protocols"], {"UDP": 1})
+
 
 if __name__ == "__main__":
     unittest.main()
