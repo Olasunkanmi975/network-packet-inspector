@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 290" width="880" height="290">
+  <rect width="880" height="290" rx="12" fill="#0A0A0C" stroke="#222530" stroke-width="1.2"/>
+  <rect x="1" y="1" width="878" height="36" rx="11" fill="#12131A"/>
+  <rect x="1" y="25" width="878" height="12" fill="#12131A"/>
+  <line x1="1" y1="37" x2="879" y2="37" stroke="#222530" stroke-width="1"/>
+  <circle cx="20" cy="19" r="5" fill="#EF4444"/>
+  <circle cx="38" cy="19" r="5" fill="#F59E0B"/>
+  <circle cx="56" cy="19" r="5" fill="#10B981"/>
+  <text x="440" y="23" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="12">packet_inspector.py --demo --export-pcap demo.pcap</text>
+  <text x="22" y="58" fill="#38BDF8" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="12.5" xml:space="preserve">$ python packet_inspector.py --demo --export-pcap demo.pcap</text>
+  <text x="22" y="79" fill="#94A3B8" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="12.5" xml:space="preserve">[*] Mode: Built-in multi-protocol diagnostic simulation</text>
+  <text x="22" y="100" fill="#E2E8F0" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="12.5" xml:space="preserve">#001 | UDP  | 192.168.1.25:51420  -&gt; 8.8.8.8:53          | TTL= 64 |  39B</text>
+  <text x="22" y="121" fill="#E2E8F0" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="12.5" xml:space="preserve">#002 | ICMP | 192.168.1.25        -&gt; 1.1.1.1             | TTL= 64 |  43B | icmp=Echo Request</text>
+  <text x="22" y="142" fill="#E2E8F0" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="12.5" xml:space="preserve">#004 | TCP  | 192.168.1.88:49210  -&gt; 10.0.0.20:80        | TTL= 64 | 105B | flags=[PSH,ACK]</text>
+  <text x="22" y="163" fill="#F59E0B" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="12.5" xml:space="preserve">     [!] ALERT [LOW]  UNENCRYPTED_PROTOCOL: HTTP cleartext payload on port 80</text>
+  <text x="22" y="184" fill="#F87171" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="12.5" xml:space="preserve">     [!] ALERT [HIGH] SQL_INJECTION_SIGNATURE: Matched signature on TCP port 80</text>
+  <text x="22" y="205" fill="#E2E8F0" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="12.5" xml:space="preserve">#010 | TCP  | 192.168.1.99:40004  -&gt; 10.0.0.10:3306      | TTL= 64 |  40B | flags=[SYN]</text>
+  <text x="22" y="226" fill="#F87171" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="12.5" xml:space="preserve">     [!] ALERT [HIGH] TCP_SYN_PORT_SCAN: Source probed 5 distinct TCP ports</text>
+  <text x="22" y="247" fill="#34D399" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="12.5" xml:space="preserve">[+] Exported 12 frame(s) to Wireshark PCAP: demo.pcap | Alerts: 6</text>
+</svg>
