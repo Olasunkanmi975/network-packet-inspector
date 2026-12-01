@@ -1,5 +1,6 @@
 # Network Traffic & Packet Inspection Utility
 
+[![CI](https://github.com/Olasunkanmi975/network-packet-inspector/actions/workflows/ci.yml/badge.svg)](https://github.com/Olasunkanmi975/network-packet-inspector/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Protocol Dissector](https://img.shields.io/badge/Protocols-IPv4%20%7C%20TCP%20%7C%20UDP%20%7C%20ICMP-0EA5E9?style=flat-square)](https://datatracker.ietf.org/doc/html/rfc791)
 [![Wireshark PCAP](https://img.shields.io/badge/Export-Wireshark%20PCAP%20%26%20JSON-10B981?style=flat-square)](https://www.wireshark.org/)
